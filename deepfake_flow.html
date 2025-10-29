@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Deepfake Detection Logic Flow</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .container {
+            display: flex;
+            width: 100%;
+            max-width: 1200px;
+            gap: 20px;
+        }
+
+        .flowchart {
+            flex: 2;
+            padding: 25px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .step-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .step {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 25px;
+            margin: 10px 0;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 300px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            font-weight: bold;
+            font-size: 1.05em;
+        }
+
+        .step.start {
+            background-color: #28a745;
+        }
+
+        .step.result {
+            background-color: #dc3545;
+        }
+
+        .arrow {
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 15px solid #ccc;
+            margin: -5px 0;
+        }
+
+        .branch-container {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            padding: 10px 0;
+        }
+
+        .branch {
+            width: 45%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .branch .arrow {
+            border-top: 15px solid #a0a0a0;
+        }
+
+        .branch-line {
+            width: 90%;
+            height: 15px;
+            border-bottom: 3px solid #ccc;
+            border-left: 3px solid #ccc;
+            border-right: 3px solid #ccc;
+            margin-top: 10px;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .side-panel {
+            flex: 1;
+            padding: 20px;
+            background-color: #e9ecef;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .side-panel h3 {
+            border-bottom: 2px solid #ccc;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .note-toggle {
+            background-color: #343a40;
+            color: white;
+            border: none;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s;
+        }
+
+        .note-toggle:hover {
+            background-color: #495057;
+        }
+
+        .side-note-content {
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            display: none;
+            max-height: 500px;
+            overflow-y: auto;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .side-note-content p {
+            margin-top: 0;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+
+        .side-note-content .math-detail {
+            background-color: #eee;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+            font-family: monospace;
+            white-space: pre-wrap;
+            font-size: 0.85em;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="flowchart">
+            <h2 style="text-align: center; margin-top: 0;">AI Deepfake Detection Flow (Uploaded Audio)</h2>
+            <hr>
+
+            <div class="step-container">
+                <div class="step start">USER UPLOADS VOICE NOTE (MP3/WAV)</div>
+                <div class="arrow"></div>
+
+                <div class="step" style="background-color: #6c757d;">AUDIO FILE INGESTION & LOADING</div>
+                <div class="arrow"></div>
+
+                <div class="step" style="background-color: #17a2b8;">START PARALLEL AI ANALYSIS</div>
+                <div class="branch-line"></div>
+
+                <div class="branch-container">
+
+                    <div class="branch" style="border-right: 2px solid #ccc; padding-right: 15px;">
+                        <div class="step" style="background-color: #ffc107; color: #333;">PATH 1: DEEPFAKE VOICE
+                            DETECTION</div>
+                        <div class="arrow"></div>
+                        <div class="step"
+                            style="background-color: #e9ecef; color: #333; font-size: 0.9em; padding: 10px;">FEATURE
+                            EXTRACTION (MFCCs)</div>
+                        <div class="arrow"></div>
+                        <div class="step" style="background-color: #ffc107; color: #333;">CNN-RNN MODEL INFERENCE</div>
+                        <div class="step"
+                            style="background-color: #e9ecef; color: #333; font-size: 0.9em; padding: 10px;">OUTPUT:
+                            VOICE SYNTHETICITY SCORE (0-100%)</div>
+                    </div>
+
+                    <div class="branch" style="border-left: 2px solid #ccc; padding-left: 15px;">
+                        <div class="step" style="background-color: #20c997;">PATH 2: SPEECH EMOTION RECOGNITION</div>
+                        <div class="arrow"></div>
+                        <div class="step"
+                            style="background-color: #e9ecef; color: #333; font-size: 0.9em; padding: 10px;">FEATURE
+                            EXTRACTION (PITCH, INTENSITY)</div>
+                        <div class="arrow"></div>
+                        <div class="step" style="background-color: #20c997;">LSTM MODEL INFERENCE</div>
+                        <div class="step"
+                            style="background-color: #e9ecef; color: #333; font-size: 0.9em; padding: 10px;">OUTPUT:
+                            DETECTED EMOTION (e.g., URGENT, FEAR)</div>
+                    </div>
+                </div>
+
+                <div class="branch-line"
+                    style="height: 20px; border-top: 3px solid #ccc; border-bottom: none; border-radius: 10px 10px 0 0; margin-bottom: 10px;">
+                </div>
+                <div class="arrow"></div>
+
+                <div class="step" style="background-color: #fd7e14;">DECISION FUSION & SCAM LIKELIHOOD CALCULATION</div>
+                <div class="step" style="background-color: #e9ecef; color: #333; font-size: 0.9em; padding: 10px;">
+                    LOGIC: IF DEEPFAKE SCORE IS HIGH OR IF HUMAN VOICE HAS URGENT EMOTION</div>
+                <div class="arrow"></div>
+
+                <div class="step result">FINAL OUTPUT: SCAM LIKELIHOOD SCORE (0-100%) & DEEPFAKE STATUS</div>
+            </div>
+        </div>
+
+        <div class="side-panel">
+            <h2 style="text-align: center;">Technical Side Notes</h2>
+            <hr>
+
+            <button class="note-toggle" onclick="toggleNote('note1')">
+                1. MFCCs & Deepfake AI Architecture (CNN-RNN)
+            </button>
+            <div id="note1" class="side-note-content">
+                <p><strong>MFCCs (Mel-Frequency Cepstral Coefficients)</strong> are the numerical "fingerprints" of the
+                    voice. We convert the audio into a 2D Spectrogram image, which is analyzed by the AI.</p>
+                <p><strong>AI Architecture:</strong> We use a *Hybrid CNN-RNN Model* to catch flaws in two ways:</p>
+                <ul>
+                    <li><strong>CNNs (Convolutional Neural Networks):</strong> Scan the 2D image of the MFCCs to detect
+                        subtle *spectral artifacts* or non-human patterns left by the synthesis software (like checking
+                        for unnatural texture).</li>
+                    <li><strong>RNNs/LSTMs (Recurrent Neural Networks):</strong> Analyze the *sequence of features over
+                        time* to spot inconsistent vocal rhythm or abrupt, unnatural shifts in the voice as it speaks
+                        (like checking for choppy motion).</li>
+                </ul>
+                <p><strong>MFCC Calculation Summary:</strong></p>
+                <div class="math-detail">
+                    1. Frame audio (20ms segments)<br>
+                    2. Apply Windowing (Hamming function)<br>
+                    3. Perform FFT (Frequency analysis)<br>
+                    4. Apply Mel Filter Bank (Mimics human hearing)<br>
+                    5. Take Logarithm (Mimics human loudness perception)<br>
+                    6. *DCT (Discrete Cosine Transform)*: The final step yielding the MFCCs.
+                </div>
+            </div>
+
+            <button class="note-toggle" onclick="toggleNote('note2')">
+                2. Emotion Recognition Features & Softmax Logic
+            </button>
+            <div id="note2" class="side-note-content">
+                <p>Emotion is tracked using *Prosodic Features, which tell us *how a word is said, not what the word is.
+                </p>
+                <ul>
+                    <li><strong>Pitch (F0):</strong> The fundamental frequency of the voice. High pitch and high
+                        variability indicate *Fear or Urgency*.</li>
+                    <li><strong>Intensity/Energy:</strong> The loudness of the speech. High energy indicates *Anger or
+                        Urgency*.</li>
+                    <li><strong>Timing/Rate:</strong> How fast the speaker is talking. A high rate indicates *Urgency*.
+                    </li>
+                </ul>
+                <p><strong>Prediction Logic:</strong> The Emotion AI Model uses the *Softmax Activation* function in its
+                    final layer.</p>
+                <p>This function assigns a probability to every possible emotion, ensuring the probabilities sum up to 1
+                    (100%).</p>
+                <div class="math-detail">
+                    P(Emotion E) = e^(Z_E) / &Sigma; e^(Z_k)
+                </div>
+                <p>The system selects the emotion with the highest probability (e.g., if P(Urgent) = 0.85, the emotion
+                    is classified as Urgent).</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleNote(noteId) {
+            const content = document.getElementById(noteId);
+            if (content.style.display === "block") {
+                content.style.display = "none";
+            } else {
+                content.style.display = "block";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
